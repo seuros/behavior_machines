@@ -1,5 +1,5 @@
 {
-  ".": "0.9.1",
+  ".": "0.9.2",
   "ext/behavior_machines_native/circuit": "0.6.3",
   "ext/behavior_machines_native/core": "0.5.0",
   "ext/behavior_machines_native/ffi": "0.1.7"
