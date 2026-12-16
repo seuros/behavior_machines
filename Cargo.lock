@@ -107,9 +107,9 @@ checksum = "e4eba85ea1d0a966a983acd07deee566e67395d2d96b6fb39e62b5a833f1eb0b"
 
 [[package]]
 name = "harel-machines"
-version = "0.2.0"
+version = "0.3.0"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "bcebc289448746f774618df27ef10cd821a0b5f5c499aa9ef71309c5d04638fc"
+checksum = "c55c0689200ba712a0c4360a54ec8bac72ba928bc3229e558b1ebb1ea01a49d7"
 
 [[package]]
 name = "itertools"
@@ -168,9 +168,9 @@ dependencies = [
 
 [[package]]
 name = "matryona-machines"
-version = "0.6.0"
+version = "0.7.0"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "cf8a06ab02efd767270815a1f515a40bbf3bfc77038e9360676ebe8d47833b07"
+checksum = "5de8a34d38606964bebacc0893bb9910d47f7961fc84c808a0fd0e0da2b783d4"
 dependencies = [
  "magnus",
 ]
@@ -300,9 +300,9 @@ checksum = "0fda2ff0d084019ba4d7c6f371c95d8fd75ce3524c3cb8fb653a3023f6323e64"
 
 [[package]]
 name = "state-machines"
-version = "0.34.0"
+version = "0.36.2"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "4fa388b364efa05b312baf1580eddfb18f587e79bc27f16c248bd91d2b1741f9"
+checksum = "04793df1a585e8ac58ec649d4b0bcefcd24f37cbb75e200405b545e954417c01"
 dependencies = [
  "state-machines-core",
  "state-machines-macro",
@@ -310,15 +310,15 @@ dependencies = [
 
 [[package]]
 name = "state-machines-core"
-version = "0.14.0"
+version = "0.16.0"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "b4c4c5f387ceb2d1562a5dc93c28c1bad75305af92f84eee53325dde2b983b14"
+checksum = "25404abf0c94e87de0df6d27d0f95045550d54d3c7f1e2c93c82d83700d106af"
 
 [[package]]
 name = "state-machines-macro"
-version = "0.34.0"
+version = "0.36.0"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "957a5b23c5e008070ebd493d8c3a57a267ce9fa0959a170b262d4859b5d719cf"
+checksum = "0922f8ccc2b16d8fb814c643f928e5610f7c7865138cba7e85d8d2606b5870bb"
 dependencies = [
  "harel-machines",
  "proc-macro2",
