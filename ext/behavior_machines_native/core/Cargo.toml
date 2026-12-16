@@ -23,6 +23,8 @@ state-machines = { workspace = true, optional = true }
 
 [dev-dependencies]
 matryona-machines = { workspace = true, features = ["testing"] }
+# The machine tests generate a dynamic machine, which state-machines 0.36 gates.
+state-machines = { workspace = true, features = ["dynamic"] }
 
 [package.metadata.docs.rs]
 all-features = true
