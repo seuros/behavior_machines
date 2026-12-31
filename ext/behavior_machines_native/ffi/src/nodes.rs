@@ -125,15 +125,10 @@ fn otherwise(value: Value) -> (Otherwise, Option<Value>) {
     }
 }
 
-/// Converts `fields` (exactly `kind.arity()` of them) into the node's step
-/// and children, and validates the step through the core.
-fn read(ruby: &Ruby, kind: Kind, fields: &[Value]) -> Result<Read, Error> {
-    let at = |index: usize| {
-        fields
-            .get(index)
-            .copied()
-            .unwrap_or_else(|| ruby.qnil().as_value())
-    };
+/// Converts `fields` (the first `kind.arity()` of them; the rest are nil)
+/// into the node's step and children, and validates the step through the core.
+fn read(ruby: &Ruby, kind: Kind, fields: [Value; FIELDS]) -> Result<Read, Error> {
+    let at = |index: usize| fields[index];
     let composite = |make: fn(usize) -> Step<Value>| -> Result<Read, Error> {
         let children = list(ruby, at(0))?;
         Ok(Read {
@@ -238,10 +233,9 @@ pub fn validate(ruby: &Ruby, node: Value, fields: Value) -> Result<RArray, Error
     for (index, cell) in fields.iter_mut().take(kind.arity()).enumerate() {
         *cell = given.entry(index.cast_signed())?;
     }
-    let fields = fields.get(..kind.arity()).unwrap_or_default();
     let read = read(ruby, kind, fields)?;
     each_child(&read, |child| kind_of(ruby, &classes, child).map(drop))?;
-    let mut stored = Few::of(fields);
+    let mut stored = Few::of(&fields[..kind.arity()]);
     if let (Children::List(children), Some(first)) = (&read.children, stored.values.first_mut()) {
         let copy = ruby.ary_new_capa(children.len());
         each_child(&read, |child| copy.push(child))?;
@@ -291,14 +285,11 @@ fn walk(
         2 => Few::of(&held.fields::<2>(ruby, message())?),
         _ => Few::of(&held.fields::<3>(ruby, message())?),
     };
-    let mut buffer = [ruby.qnil().as_value(); FIELDS];
-    let mut count = 0;
-    for (cell, value) in buffer.iter_mut().zip(fields.iter()) {
+    let mut padded = [ruby.qnil().as_value(); FIELDS];
+    for (cell, value) in padded.iter_mut().zip(fields.iter()) {
         *cell = value;
-        count += 1;
     }
-    let fields = buffer.get(..count).unwrap_or_default();
-    let read = read(ruby, kind, fields)?;
+    let read = read(ruby, kind, padded)?;
     if let Step::Leaf(object) = read.step {
         definition.leaves.push(object.into());
     }
