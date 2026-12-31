@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.5.1](https://github.com/seuros/behavior_machines/compare/behavior-machines-v0.5.0...behavior-machines-v0.5.1) (2026-12-31)
+
+
+### Bug Fixes
+
+* **deps:** require magnus 0.10 and matryona-machines 0.8 ([36b98c1](https://github.com/seuros/behavior_machines/commit/36b98c1317ce5ab7a80a7aaed20289930c728965))
+
 ## [0.5.0](https://github.com/seuros/behavior_machines/compare/behavior-machines-v0.4.1...behavior-machines-v0.5.0) (2026-11-17)
 
 
